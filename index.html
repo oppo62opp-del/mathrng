@@ -2,6 +2,7 @@
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MATHRNG</title>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;700&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fdf6e3;--panel:#fff;--ink:#2b2a33;--mu:#6b6a75;--line:#2b2a33;--acc:#e8590c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -79,12 +80,12 @@ const CARDS={sword:{e:'⟦sword⟧',n:'ดาบ',d:'ตอบมอนสเต
 const cardHTML=(k,at)=>{const c=CARDS[k];return`<div class="cd" ${at||''}><div class="cn">${c.n}</div><div class="ca"><img src="${IMG[k]}" alt=""></div><div class="cx">${c.d}</div></div>`};
 const MON=[{n:'สไลม์',e:'🟢',lv:5,rw:25,d:0},{n:'โกบลิน',e:'👺',lv:7,rw:40,d:1},{n:'มังกรน้อย',e:'🐲',lv:9,rw:60,d:2}],LVN=['ง่าย','กลาง','ยาก'];
 const QS=['ส่งจดหมายให้ชาวบ้าน','ตามหาแมวที่หายไป','ช่วยพ่อค้าขนของ','เก็บสมุนไพรในป่า'];
-let db,room,me,code,G,PL=[],H=[],run=0,V,waitK,waitCb,ansd,blv='easy',myName='',tab=0,help=0,sc={lv:'easy',n:1,turns:7,ch:0,nc:4,tl:60};
+let db,dbL,room,me,code,G,PL=[],H=[],run=0,V,waitK,waitCb,ansd,blv='easy',myName='',tab=0,help=0,sc={lv:'easy',n:1,turns:7,ch:0,nc:4,tl:60};
 const RATE={easy:.4,mid:.5,hard:.65},LV={easy:'ง่าย',mid:'กลาง',hard:'ยาก'};
 const CU=()=>G.order[G.i],drv=()=>G&&G.phase=='play'&&(CU()==me||(P(CU()).bot&&G.host==me));
 let SR={},sur=0,tgt=null;const isOut=u=>!!SR[u],endCond=()=>{const a=G.order.filter(u=>!isOut(u));return a.length<=1||a.every(u=>P(u).bot)};
 const P=u=>G.ps[u],rm=(u,k)=>{const c=P(u).cards;c.splice(c.indexOf(k),1)},nm=()=>myName.trim().slice(0,12)||'ผู้เล่น';
-const sync=()=>room.set(G).catch(()=>er('เขียนข้อมูลไม่ได้ ต้องมีสิทธิ์ Contributor ขึ้นไป'));
+const sync=()=>room.set(G).catch(()=>er('เขียนข้อมูลไม่ได้ (เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง)'));
 const addCard=(p,k)=>{if(p.cards.length>=3)p.cards.shift();p.cards.push(k)};
 
 /* ---------- หน้าแรก / ห้องรอ ---------- */
@@ -110,12 +111,12 @@ function home(m=''){document.body.className='hero';const T='<div class="ttl">MAT
  :`<div class="pr"><button class="sel" onclick="create()">➕ สร้างห้อง</button></div>
  <div class="pr"><input id="cd" maxlength="4" placeholder="รหัสห้อง" style="text-transform:uppercase;width:7em"><button onclick="join()">เข้าห้อง</button></div>`}
  <p class="mu">${esc(m)}</p></div>`}
-async function startSolo(){const n=nm();code=gen();room=db.doc('rooms/'+code);const ids=[me],ps={},mk=(name,ch,bot)=>({name,ch:CH[ch],coin:50,w:0,l:0,pos:0,cards:[],bot});
+async function startSolo(){const n=nm();code=gen();room=dbL.doc('rooms/'+code);const ids=[me],ps={},mk=(name,ch,bot)=>({name,ch:CH[ch],coin:50,w:0,l:0,pos:0,cards:[],bot});
  ps[me]=mk(n,sc.ch,'');const free=[0,1,2,3,4].filter(k=>k!=sc.ch);
  for(let i=0;i<sc.n;i++){const id='bot_'+ri(1000,9999)+i;ids.push(id);ps[id]=mk('บอท '+(i+1)+' ('+LV[sc.lv]+')',free[i],sc.lv)}
- try{if((await room.get()).exists)return startSolo();await room.set({host:me,phase:'play',turns:sc.turns,nc:sc.nc,tl:sc.tl,order:ids,ps,t:1,i:0,tid:1,ts:Date.now(),dice:'?',msg:'',ask:null});enter(n,true)}catch(e){home('เริ่มเกมไม่ได้ (ต้องมีสิทธิ์ Contributor ขึ้นไป)')}}
+ try{if((await room.get()).exists)return startSolo();await room.set({host:me,phase:'play',turns:sc.turns,nc:sc.nc,tl:sc.tl,order:ids,ps,t:1,i:0,tid:1,ts:Date.now(),dice:'?',msg:'',ask:null});enter(n,true)}catch(e){home('เริ่มเกมไม่ได้ (เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง)')}}
 async function create(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';code=J([0,0,0,0].map(()=>A[ri(0,A.length-1)]));const n=nm();room=db.doc('rooms/'+code);
- try{if((await room.get()).exists)return create();await room.set({host:me,phase:'lobby',turns:7,nc:4,tl:60,tid:0});enter(n)}catch(e){home('สร้างห้องไม่ได้ (ต้องมีสิทธิ์ Contributor ขึ้นไป)')}}
+ try{if((await room.get()).exists)return create();await room.set({host:me,phase:'lobby',turns:7,nc:4,tl:60,tid:0});enter(n)}catch(e){home('สร้างห้องไม่ได้ (เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง)')}}
 async function join(){const c=$('cd').value.trim().toUpperCase(),n=nm();if(c.length!=4)return home('กรอกรหัสห้อง 4 ตัว');code=c;room=db.doc('rooms/'+c);
  try{const s=await room.get();if(!s.exists)return home('ไม่พบห้อง '+c);const d=s.data();if(d.phase!='lobby')return d.ps&&d.ps[me]?enter(n,true):home('ห้องนี้เริ่มเกมไปแล้ว');enter(n)}catch(e){home('เข้าห้องไม่ได้')}}
 async function enter(n,re){
@@ -146,7 +147,7 @@ function drawGame(){evSfx();if(tgt&&G.order[G.i]!=me)tgt=null;const cu=G.order[G
  $('app').innerHTML=`<div id="g">${J(G.order.map(hud))}<div class="board">${J(TY.map((ty,i)=>`<div class="t ${ty}" style="grid-area:${POS[i][0]}/${POS[i][1]}"><b>${TI[ty][0]}</b>${TI[ty][1]}<i>${J(G.order.filter(u=>P(u).pos==i&&!isOut(u)).map(u=>`<span class="tk ${u==cu?'on':''}">${P(u).ch}</span>`))}</i></div>`))}
  <div class="center"><b>เทิร์น ${G.t}/${G.turns} · ตาของ ${P(cu).ch} ${esc(P(cu).name)}</b>${['monster','quest','pvp'].includes(G.bg)?'':`<div class="d12">${G.dice}</div>`}${G.viz?vizHTML(G.viz):''}<div>${msg}</div>${G.note?`<div class="note">${safe(G.note)}</div>`:''}<div id="acts">${acts}</div></div></div>
  <div id="hand">${J([0,1,2].map(i=>{const c=CARDS[mp.cards[i]];return c?cardHTML(mp.cards[i],mine&&['bag','steal','plus'].includes(mp.cards[i])?`onclick="useCard(${i})"`:''):'<div class="cd e"></div>'}))}</div></div>${surUI()}`;tick()}
-function drawEnd(){if(!endPlayed){endPlayed=1;sfx('fanfare')}const bc=(a,b)=>P(b).coin-P(a).coin,r=[...G.order.filter(u=>!isOut(u)).sort(bc),...G.order.filter(isOut).sort(bc)];let rk=0,last=-1,lo=false;
+function drawEnd(){if(!endPlayed){endPlayed=1;sfx('fanfare');if(G.host==me&&code)setTimeout(()=>{db.purge('rooms/'+code);dbL.purge('rooms/'+code)},180000)}const bc=(a,b)=>P(b).coin-P(a).coin,r=[...G.order.filter(u=>!isOut(u)).sort(bc),...G.order.filter(isOut).sort(bc)];let rk=0,last=-1,lo=false;
  $('app').innerHTML=`<div class="ttl">MATHRNG</div><div class="card"><h1 style="margin:0">🏆 สรุปอันดับ</h1><ol>${J(r.map((u,i)=>{const p=P(u);if(p.coin!==last||(!!isOut(u))!==lo){rk=i+1;last=p.coin;lo=!!isOut(u)}return`<li><b style="width:2em">${['🥇','🥈','🥉'][rk-1]||rk+'.'}</b><span style="font-size:28px">${p.ch}</span><span style="flex:1">อันดับ ${rk} · ${esc(p.name)}${isOut(u)?' 🏳️ ยอมแพ้':''}</span><b>${p.coin}🪙</b><small class="mu">ชนะ ${p.w}/แพ้ ${p.l}</small></li>`}))}</ol><button class="sel" onclick="location.reload()">กลับหน้าแรก</button></div>`}
 function reply(i){const a=G.ask;if(!a)return;ansd=a.k;room.collection('an').doc('a'+a.k).set({val:i=='H'?'HINT':a.ch[i]}).catch(()=>er('ส่งคำตอบไม่ได้'));drawGame()}
 const pickUI=()=>{const k=tgt.k,ts=G.order.filter(u=>u!=me&&!isOut(u)&&(k=='steal'||!P(u).bot));return`<div id="sur"><span class="pill">${CARDS[k].e} ${CARDS[k].n} เลือกเป้าหมาย</span> ${ts.length?J(ts.map(u=>`<button onclick="doPick('${u}')">${P(u).ch} ${esc(P(u).name)}</button>`)):'<span class="pill">ไม่มีเป้าหมาย</span>'} <button onclick="tgt=null;drawGame()">ยกเลิก</button></div>`};
@@ -273,6 +274,42 @@ $('mbtn').onclick=()=>{MM=!MM;audUI()};$('sbtn').onclick=()=>{SM=!SM;audUI();sfx
 $('mvol').oninput=e=>{MV=+e.target.value;MM=false;audUI()};$('svol').oninput=e=>{SV=+e.target.value;SM=false;audUI()};
 audUI();
 
-(async()=>{try{db=await claude.use('db');const us=await claude.use('user');if(us)me=await us.id()}catch(e){}
- if(db&&me)home();else $('app').innerHTML='<div class="card"><h1 style="margin:0">🎲 MATHRNG</h1><p>เกมนี้เล่นข้ามเครื่องได้เมื่อเปิดจากบัญชี claude.ai ที่ล็อกอินแล้ว (เปิดผ่านลิงก์ของเกมบน claude.ai)</p></div>'})();
+/* ---------- ฐานข้อมูล: MQTT สาธารณะ (ห้องออนไลน์) + หน่วยความจำ (เล่นคนเดียว) ---------- */
+const BROKERS_DEFAULT=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
+function mkDB(net){
+ const docs=new Map(),subs=[],CID='c'+Math.random().toString(36).slice(2,10),NS='mathrng/v1/',rooms={};let cp=null,cli=null;
+ const par=p=>p.slice(0,p.lastIndexOf('/')),idOf=p=>p.slice(p.lastIndexOf('/')+1);
+ const sd=p=>({id:idOf(p),exists:docs.has(p),data:()=>docs.has(p)?JSON.parse(JSON.stringify(docs.get(p))):undefined});
+ const sc=p=>({docs:[...docs.keys()].filter(k=>par(k)==p).map(sd)});
+ const emit=p=>subs.slice().forEach(x=>{try{if(x.k=='d'&&x.p==p)x.cb(sd(p));else if(x.k=='c'&&par(p)==x.p)x.cb(sc(x.p))}catch(e){console.error(e)}});
+ function connect(){if(cp)return cp;
+  cp=new Promise((res,rej)=>{const B=(typeof window!=='undefined'&&window.MQTT_BROKERS)||BROKERS_DEFAULT;let i=0;
+   const next=()=>{if(i>=B.length)return rej(new Error('no broker'));const url=B[i++];let done=false;
+    const c=mqtt.connect(url,{clientId:'mathrng_'+CID+Math.random().toString(36).slice(2,6),clean:true,reconnectPeriod:2500,connectTimeout:6000,keepalive:30});
+    const fail=()=>{if(done)return;done=true;clearTimeout(t);try{c.end(true)}catch(e){}next()},t=setTimeout(fail,7000);
+    c.on('error',()=>{});c.once('close',fail);
+    c.once('connect',()=>{if(done)return;done=true;clearTimeout(t);cli=c;
+     c.on('message',(tp,buf)=>{if(!tp.startsWith(NS))return;const p=tp.slice(NS.length);
+      if(!buf||!buf.length){if(docs.delete(p))emit(p);return}
+      try{const m=JSON.parse(buf.toString());if(m.c==CID)return;docs.set(p,m.d);emit(p)}catch(e){}});
+     res(c)})};
+   next()});
+  cp.catch(()=>{cp=null});return cp}
+ function open(p){if(!net)return Promise.resolve();const m=p.match(/^rooms\/([A-Z0-9]+)/);if(!m)return Promise.resolve();const code=m[1];if(rooms[code])return rooms[code];
+  return rooms[code]=connect().then(c=>new Promise((res,rej)=>c.subscribe(NS+'rooms/'+code+'/#',{qos:1},e=>{if(e)return rej(e);setTimeout(res,900)}))).catch(e=>{delete rooms[code];throw e})}
+ const pub=(p,o)=>net?connect().then(c=>new Promise((res,rej)=>c.publish(NS+p,o===null?'':JSON.stringify({c:CID,d:o}),{qos:1,retain:true},e=>e?rej(e):res()))):Promise.resolve();
+ const clone=o=>JSON.parse(JSON.stringify(o));
+ const ref=p=>({get:()=>open(p).then(()=>sd(p)),
+  set:o=>{o=clone(o);docs.set(p,o);emit(p);return open(p).then(()=>pub(p,o))},
+  update:o=>{const n=Object.assign({},docs.get(p)||{},clone(o));docs.set(p,n);emit(p);return open(p).then(()=>pub(p,n))},
+  delete:()=>{docs.delete(p);emit(p);return open(p).then(()=>pub(p,null))},
+  onSnapshot:(cb,err)=>{const x={k:'d',p,cb};subs.push(x);open(p).then(()=>cb(sd(p)),e=>err&&err(e));return()=>{const i=subs.indexOf(x);if(i>=0)subs.splice(i,1)}},
+  collection:n=>col(p+'/'+n)});
+ const col=p=>({get:()=>open(p).then(()=>sc(p)),doc:id=>ref(p+'/'+id),
+  onSnapshot:(cb,err)=>{const x={k:'c',p,cb};subs.push(x);open(p).then(()=>cb(sc(p)),e=>err&&err(e));return()=>{const i=subs.indexOf(x);if(i>=0)subs.splice(i,1)}}});
+ return{doc:ref,collection:col,purge:pre=>{[...docs.keys()].filter(k=>k.startsWith(pre)).forEach(k=>{docs.delete(k);pub(k,null).catch(()=>{})})}}}
+
+(function(){let u='';try{u=sessionStorage.getItem('cq_uid')||'';if(!u){u='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-3);sessionStorage.setItem('cq_uid',u)}}catch(e){u='u'+Math.random().toString(36).slice(2,10)}
+ me=u;db=mkDB(true);dbL=mkDB(false);home()})();
+
 </script></body></html>
