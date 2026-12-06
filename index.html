@@ -66,6 +66,76 @@ button.red{background:#e03131;border-color:#e03131;color:#fff}#sur{text-align:ce
 .av{overflow:hidden}.av .ik-ch,.tk .ik-ch{width:100%;height:100%;vertical-align:top}
 .pr button .ik-ch{width:42px;height:42px;vertical-align:middle}
 .t b .ik-coin{height:1.1em;width:1.1em}
+
+.center.shop{grid-area:1/1/8/8;z-index:3;display:flex;flex-direction:column;gap:3px;min-width:0;min-height:0;padding:6px;border:3px solid #e08a2c;background:linear-gradient(#5a1410,#2c0a08);color:#ffe9c4;overflow:hidden}
+.center.shop .d12{width:44px;height:44px;font-size:18px;margin:0 auto;flex:none}
+.shp{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.shh{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sht{font-family:'Cinzel','Times New Roman',serif;font-weight:900;letter-spacing:.12em;font-size:1.3em;color:#fff;background:linear-gradient(#f08a3a,#c24a14);border:2px solid #f5b25a;border-radius:6px;padding:0 20px;box-shadow:0 3px 0 #7a2a0c}
+.bag,.shm{display:inline-flex;align-items:center;gap:4px;background:#3a0f0b;border:2px solid #f5b25a;border-radius:20px;padding:0 10px;font-weight:700;white-space:nowrap}
+.shg{flex:1;min-height:0;overflow-y:scroll;display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));grid-auto-rows:min-content;gap:6px;padding:4px 6px 4px 2px;scrollbar-width:thin;scrollbar-color:#e8a23c #3a0f0b}
+.shg::-webkit-scrollbar{width:10px}.shg::-webkit-scrollbar-track{background:#3a0f0b;border-radius:6px}.shg::-webkit-scrollbar-thumb{background:#e8a23c;border-radius:6px}
+.si{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px;text-align:center;background:linear-gradient(#6b2a1a,#4a1a10);border:2px solid #e08a2c;border-radius:8px;min-width:0}
+.si.e{border:2px dashed #7a3b24;background:rgba(0,0,0,.18);min-height:100px}
+.si.sold{opacity:.55;filter:grayscale(.6)}
+.sn{font-weight:700;font-size:.85em;background:#e08a2c;color:#3a0f0b;border-radius:4px;padding:0 6px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;box-sizing:border-box}
+.sa img{width:100%;max-width:64px;height:58px;object-fit:contain}
+.sp{font-weight:700;font-size:.9em;display:inline-flex;align-items:center;gap:3px}
+.sd{font-size:.68em;line-height:1.1;color:#f3cf9c;min-height:2.2em}
+.buy{background:linear-gradient(#e0392b,#a3201a);border:2px solid #f5b25a;color:#fff;border-radius:14px;padding:0 14px;font-weight:700;font-size:.9em}
+.buy:disabled{opacity:.45}
+.shf{display:flex;align-items:center;gap:8px}.shn{flex:1;text-align:left;font-size:.85em;color:#f3cf9c}
+.shx{background:linear-gradient(#e0392b,#a3201a);border:2px solid #f5b25a;color:#fff;border-radius:16px;padding:2px 14px;font-weight:700;white-space:nowrap}
+@media(max-width:640px){.center.shop .d12{display:none}.sd{display:none}.shg{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}}
+
+.center.mon{grid-area:1/1/8/8;z-index:3;display:flex;flex-direction:column;gap:3px;min-width:0;min-height:0;padding:6px;border:3px solid #9a86c9;background:linear-gradient(rgba(28,20,46,.93),rgba(10,8,18,.96));color:#f3ecff;overflow:hidden}
+.mw{flex:1;min-height:0;display:flex;flex-direction:column}
+.ms{position:relative;flex:0 0 40%;min-height:0}
+.mm{position:absolute;right:3%;top:0;height:92%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(46px,12vw,100px);filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.mm img{width:100%;height:100%;object-fit:contain}
+.mp{position:absolute;left:3%;bottom:-12%;height:78%;aspect-ratio:1;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.mp img{width:100%;height:100%;object-fit:contain}
+.mb{position:relative;z-index:1;margin:0 14px;padding:3px 26px;text-align:center;font-weight:700;font-size:1.1em;color:#4a2c0a;background:linear-gradient(#f6e3b0,#e3c47c);border:2px solid #b98a3c;border-radius:6px;box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.mb::before,.mb::after{content:'';position:absolute;top:-5px;bottom:-5px;width:14px;background:linear-gradient(90deg,#d9b46a,#a97c2e);border:2px solid #7a5518;border-radius:50%}
+.mb::before{left:-12px}.mb::after{right:-12px}
+.mq{flex:1;min-height:0;margin:0 6px;padding:6px 10px;display:flex;flex-direction:column;gap:5px;overflow:auto;background:rgba(255,255,255,.07);border:2px solid #9a86c9;border-top:0;border-radius:0 0 10px 10px}
+.ql{align-self:flex-start;font-size:.8em;font-weight:700;color:#cbb8ff;letter-spacing:.08em}
+.qt{font-size:1.05em;font-weight:700;text-align:left}
+.mnote,.mres{padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.28);text-align:left}
+.mc{display:flex;flex-wrap:wrap;gap:6px}
+.mo{flex:1 1 0;min-width:68px;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 6px;font:inherit;font-weight:700;color:#f3ecff;background:rgba(255,255,255,.1);border:2px solid #cbb8ff;border-radius:8px}
+button.mo{cursor:pointer}button.mo:hover{background:rgba(203,184,255,.3)}
+.mo b{color:#ffd37a}
+.mxr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.mx{padding:2px 12px;font-weight:700;border-radius:14px;background:linear-gradient(#e0392b,#a3201a);border:2px solid #f5b25a;color:#fff}
+.mr{margin-top:auto;padding-top:4px;border-top:1px dashed #9a86c9;font-size:.85em;color:#e9d8ff;text-align:center}
+@media(max-width:640px){.mm{font-size:clamp(40px,16vw,80px)}.qt{font-size:.95em}.mo{min-width:56px}}
+
+.pc .pn{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:.7em;font-weight:700;background:rgba(0,0,0,.6);color:#fff;padding:0 8px;border-radius:8px;white-space:nowrap;font-family:inherit}
+.pc.act img{filter:drop-shadow(0 0 8px #ffd37a) drop-shadow(0 0 3px #fff)}
+.center.mon .note,.center.shop .note{order:-1;font-size:.9em;background:rgba(0,0,0,.4);border-radius:6px;padding:2px 8px;color:#ffd37a}
+body.wait #hand{opacity:1;pointer-events:auto}body.wait #hand .cd:not([onclick]){opacity:.4}
+
+.center.qst{grid-area:1/1/8/8;z-index:3;display:flex;flex-direction:column;min-width:0;min-height:0;padding:6px;border:3px solid #9a7a3c;background:linear-gradient(rgba(40,28,12,.92),rgba(16,10,4,.95));overflow:hidden}
+.center.qst>b{display:none}
+.sc{position:relative;flex:1;min-height:0;margin:16px 5%;color:#3a2a10;background:linear-gradient(90deg,#e6cf94,#f7e8bc 14%,#f7e8bc 86%,#e6cf94);box-shadow:0 0 0 2px #b98a3c,0 6px 14px rgba(0,0,0,.5)}
+.sc::before,.sc::after{content:'';position:absolute;left:-8px;right:-8px;height:26px;z-index:2;border-radius:13px;border:2px solid #7a5518;box-sizing:border-box;background:radial-gradient(circle at 13px 50%,#7a5518 0 4px,transparent 5px),radial-gradient(circle at calc(100% - 13px) 50%,#7a5518 0 4px,transparent 5px),linear-gradient(#b98a3c,#f1d68f 45%,#a87a2c)}
+.sc::before{top:-14px}.sc::after{bottom:-14px}
+.scb{position:absolute;inset:14px 0;padding:8px 12px 6px;display:flex;flex-direction:column;gap:5px;overflow:auto;z-index:1;text-align:center}
+.sct{font-size:.8em;font-weight:700;text-align:left;color:#6b4a14}
+.scl{font-weight:700;text-align:left;border-bottom:2px solid #b98a3c;padding-bottom:2px}
+.scv{display:flex;justify-content:center}
+.sc .vz td,.sc .vz th{border-color:#7a5518;color:#3a2a10}
+.sc .vb span{color:#3a2a10}
+.scn{display:flex;align-items:center;gap:6px;padding:2px 6px;background:rgba(122,85,24,.14);border-radius:6px;font-weight:700;text-align:left}
+.scn small{margin-left:auto;font-weight:400;font-size:.75em;color:#6b4a14;white-space:nowrap}.sci{font-size:1.4em}
+.scq{font-size:1.05em;font-weight:700}
+.sc .mo{color:#3a2a10;background:rgba(255,255,255,.6);border-color:#7a5518}.sc .mo b{color:#a3201a}
+.sc button.mo:hover{background:#fff3c8}
+.sc .mres,.sc .mnote{background:rgba(58,42,16,.12);color:#3a2a10;text-align:center}
+.sca{margin-top:auto;padding-top:4px}
+.center.qst .note{order:-1;font-size:.9em;background:rgba(0,0,0,.4);border-radius:6px;padding:2px 8px;color:#ffd37a}
+@media(max-width:640px){.sc{margin:14px 2%}.sct{display:none}}
 </style></head><body><div id="er"></div><div id="app"><p style="text-align:center">กำลังเชื่อมต่อ...</p></div>
 <script>
 const $=id=>document.getElementById(id),J=a=>a.join(''),ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sh=a=>a.sort(()=>Math.random()-.5);
@@ -76,9 +146,9 @@ const CH=['⟦1⟧','⟦2⟧','⟦3⟧','⟦4⟧','⟦5⟧'];
 const TI={start:['🏁','จุดเริ่ม'],monster:['👹','มอนสเตอร์'],coin:['🪙','เหรียญ'],quest:['📜','เควสต์'],shop:['🏪','ร้านค้า']};
 const TY='start,monster,coin,quest,shop,monster,quest,coin,monster,shop,quest,monster,coin,monster,quest,shop,coin,monster,quest,monster,shop,coin,quest,monster'.split(',');
 const POS=[];for(let c=1;c<=7;c++)POS.push([1,c]);for(let r=2;r<=7;r++)POS.push([r,7]);for(let c=6;c>=1;c--)POS.push([7,c]);for(let r=6;r>=2;r--)POS.push([r,1]);
-const CARDS={sword:{e:'⟦sword⟧',n:'ดาบ',d:'ตอบมอนสเตอร์ผิดลองใหม่ได้',p:30},shield:{e:'⟦shield⟧',n:'โล่',d:'แพ้ PvP เสียแค่ 10%',p:36},hint:{e:'⟦hint⟧',n:'ข้ามโจทย์',d:'ตอบถูก 1 ข้อ',p:42},bag:{e:'⟦bag⟧',n:'ถุงทอง',d:'กดใช้ +30',p:24},steal:{e:'⟦steal⟧',n:'ขโมยเงิน',d:'ขโมยเงินเพื่อน 10%',p:48},guard:{e:'⟦guard⟧',n:'กันขโมย',d:'ถูกขโมยเสียแค่ 3%',p:36},half:{e:'⟦half⟧',n:'ใบ้ 50%',d:'ตัดตัวเลือกผิดครึ่งหนึ่ง',p:30},plus:{e:'⟦plus⟧',n:'เพิ่มตัวเลือก',d:'เพิ่มตัวเลือกให้คนอื่น +1',p:42}};
+const CARDS={sword:{e:'⟦sword⟧',n:'ดาบ',d:'ตอบมอนสเตอร์ผิดลองใหม่ได้',p:30},shield:{e:'⟦shield⟧',n:'โล่',d:'แพ้ PvP เสียแค่ 10%',p:36},hint:{e:'⟦hint⟧',n:'ข้ามโจทย์',d:'ตอบถูก 1 ข้อ',p:42},bag:{e:'⟦bag⟧',n:'ถุงทอง',d:'กดใช้ +30',p:24},steal:{e:'⟦steal⟧',n:'ขโมยเงิน',d:'ขโมยเงิน 10% ใช้ตอนไหนก็ได้',p:48},guard:{e:'⟦guard⟧',n:'กันขโมย',d:'ถูกขโมยเสียแค่ 3%',p:36},half:{e:'⟦half⟧',n:'ใบ้ 50%',d:'ตัดตัวเลือกผิดครึ่งหนึ่ง',p:30},plus:{e:'⟦plus⟧',n:'เพิ่มตัวเลือก',d:'เพิ่มตัวเลือกให้คนอื่น +1',p:42}};
 const cardHTML=(k,at)=>{const c=CARDS[k];return`<div class="cd" ${at||''}><div class="cn">${c.n}</div><div class="ca"><img src="${IMG[k]}" alt=""></div><div class="cx">${c.d}</div></div>`};
-const MON=[{n:'สไลม์',e:'🟢',lv:5,rw:25,d:0},{n:'โกบลิน',e:'👺',lv:7,rw:40,d:1},{n:'มังกรน้อย',e:'🐲',lv:9,rw:60,d:2}],LVN=['ง่าย','กลาง','ยาก'];
+const MON=[{k:'slime',t:'ลูกน้อง',n:'สไลม์',e:'🟢',lv:5,rw:25,d:0},{k:'goblin',t:'ตัวกลาง',n:'โกบลิน',e:'👺',lv:7,rw:40,d:1},{k:'dragon',t:'บอส',n:'มังกรน้อย',e:'🐲',lv:9,rw:60,d:2}],LVN=['ง่าย','กลาง','ยาก'];
 const QS=['ส่งจดหมายให้ชาวบ้าน','ตามหาแมวที่หายไป','ช่วยพ่อค้าขนของ','เก็บสมุนไพรในป่า'];
 let db,dbL,room,me,code,G,PL=[],H=[],run=0,V,waitK,waitCb,ansd,blv='easy',myName='',tab=0,help=0,sc={lv:'easy',n:1,turns:7,ch:0,nc:4,tl:60};
 const RATE={easy:.4,mid:.5,hard:.65},LV={easy:'ง่าย',mid:'กลาง',hard:'ยาก'};
@@ -96,7 +166,7 @@ function home(m=''){document.body.className='hero';const T='<div class="ttl">MAT
  <li>🎯 เป้าหมาย: จบเทิร์นสุดท้าย ใครมีเหรียญมากที่สุดชนะ</li>
  <li>⏱ ถึงตาคุณมีเวลาตามที่ตั้งห้องไว้ (1-5 นาที) ทอยเต๋า 12 หน้าแล้วเดินตามแต้ม ผ่านจุดเริ่ม 🏁 ได้ +10</li>
  <li>🪙 ช่องเหรียญ +20 · 📜 เควสต์ อ่านตาราง/กราฟแล้วตอบ ถูก +40 ผิด +10 · 👹 มอนสเตอร์ ตอบโจทย์สถิติ (ยากตามมอนสเตอร์) ถูกได้เหรียญและลุ้นการ์ด ผิดเสีย 10 · 🏪 ร้านค้า ซื้อ 2 ใบขึ้นไปแล้วตอบราคาเฉลี่ยถูก ได้คืน 20%</li>
- <li>🃏 การ์ดถือได้ 3 ใบ: ⚔️ ดาบ ตอบมอนสเตอร์ผิดลองใหม่ · 🛡️ โล่ ลดความเสียหาย PvP · 💡 ข้ามโจทย์ · 💰 ถุงทอง +30 · 🦹 ขโมยเงิน 10% · 🔒 กันขโมย (เสียแค่ 3%) · 🔍 ใบ้ 50% · ➕ เพิ่มตัวเลือกให้คนอื่น</li>
+ <li>🃏 การ์ดถือได้ 3 ใบ: ⚔️ ดาบ ตอบมอนสเตอร์ผิดลองใหม่ · 🛡️ โล่ ลดความเสียหาย PvP · 💡 ข้ามโจทย์ · 💰 ถุงทอง +30 · 🦹 ขโมยเงิน 10% (ใช้ได้ทุกเมื่อ) · 🔒 กันขโมย (เสียแค่ 3%) · 🔍 ใบ้ 50% · ➕ เพิ่มตัวเลือกให้คนอื่น</li>
  <li>⚔️ เดินไปช่องเดียวกับคนอื่น = PvP ตอบโจทย์สถิติ ม.ต้น คนแพ้เสีย 20% ของเหรียญ</li></ul><button class="sel" onclick="help=0;home()">กลับ</button></div>`;
  $('app').innerHTML=T+`<div class="card"><div class="pr"><button class="${tab?'':'sel'}" onclick="tab=0;home()">🌐 เล่นออนไลน์</button><button class="${tab?'sel':''}" onclick="tab=1;home()">test</button><button onclick="help=1;home()" style="margin-left:auto">❓ วิธีเล่น</button></div>
  <input id="nm" maxlength="12" placeholder="ชื่อของคุณ" value="${esc(myName)}" oninput="myName=this.value">
@@ -123,7 +193,7 @@ async function enter(n,re){
  if(!re){const ds=(await room.collection('pl').get()).docs;if(!ds.find(d=>d.id==me)){if(ds.length>=5)return home('ห้องเต็ม (5 คน)');const used=ds.map(d=>d.data().ch);await room.collection('pl').doc(me).set({name:n,ch:[0,1,2,3,4].find(k=>!used.includes(k)),t:Date.now()})}}
  room.collection('pl').onSnapshot(q=>{PL=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.t-b.t);if(G&&G.phase=='lobby')render()});
  room.collection('an').onSnapshot(q=>{q.docs.forEach(d=>{if(waitCb&&d.id=='a'+waitK){const f=waitCb;waitCb=null;f(d.data().val)}})});
- room.collection('sr').onSnapshot(q=>{SR={};q.docs.forEach(d=>SR[d.id]=1);if(G&&G.phase=='play')drawGame()});room.onSnapshot(onRoom,()=>er('เชื่อมต่อห้องไม่ได้'));setInterval(tick,400)}
+ room.collection('ac').onSnapshot(q=>{if(G&&G.phase=='play'&&drv())q.docs.forEach(d=>procAct(d.id,d.data()))});room.collection('sr').onSnapshot(q=>{SR={};q.docs.forEach(d=>SR[d.id]=1);if(G&&G.phase=='play')drawGame()});room.onSnapshot(onRoom,()=>er('เชื่อมต่อห้องไม่ได้'));setInterval(tick,400)}
 function onRoom(s){if(!s.exists)return;const d=JSON.parse(JSON.stringify(s.data()));
  if(G&&drv()&&d.tid==G.tid&&d.phase==G.phase)return;
  const nw=!G||d.tid!=G.tid;if(d.phase=='end')run++;G=d;render();if(drv()&&nw)startTurn()}
@@ -140,49 +210,85 @@ function drawLobby(){const myc=(PL.find(p=>p.id==me)||{}).ch,host=G.host==me;
 
 /* ---------- หน้าจอเกม ---------- */
 function render(){document.body.className=G.phase=='play'?'':'hero';if(G.phase=='lobby')drawLobby();else if(G.phase=='end')drawEnd();else drawGame()}
-function drawGame(){evSfx();if(tgt&&G.order[G.i]!=me)tgt=null;const cu=G.order[G.i],mine=cu==me,a=G.ask,ask=a&&a.who==me&&ansd!=a.k,mp=P(me);document.body.className='g bg-'+({coin:'bank',shop:'shop'}[G.bg]||'map')+(mine||ask?'':' wait');
+function drawGame(){const g0=document.querySelector('.shg'),st0=g0?g0.scrollTop:0;evSfx();if(tgt&&tgt.k!='steal'&&G.order[G.i]!=me)tgt=null;const cu=G.order[G.i],mine=cu==me,a=G.ask,ask=a&&a.who==me&&ansd!=a.k,mp=P(me);document.body.className='g bg-'+({coin:'bank',shop:'shop'}[G.bg]||'map')+(mine||ask?'':' wait');
  const hud=(u,s)=>{const p=P(u),on=u==cu;return`<div class="hud ${on?'on':'off'}" style="grid-area:${'abcde'[s]}"><div class="av">${p.ch}</div><div class="hr"><div class="wl"><span class="bx">ชนะ ${p.w}</span><span>⚔️</span><span class="bx">แพ้ ${p.l}</span></div><div class="bar">🪙 ${p.coin}</div><div class="bar sm">${esc(p.name)}${u==me?' (คุณ)':''}${isOut(u)?' 🏳️':''}${p.plus?' ➕'+p.plus:''}</div>${on?'<div class="tr"><div class="tm"><i id="tb"></i></div>⏱</div>':''}</div></div>`};
  const acts=ask?J([...a.ch.map((c,i)=>`<button onclick="reply(${i})">${esc(c)}</button>`),mp.cards.includes('hint')?'<button onclick="reply(\'H\')">💡 ข้ามโจทย์</button>':'']):mine?J(H.map((b,i)=>`<button onclick="H[${i}][1]()">${b[0]}</button>`)):'';
  const msg=ask?`ตาของคุณตอบ!<br>${safe(a.q)}`:safe(G.msg)+(mine?'':`<br><span class="mu">รอ ${esc(P(cu).name)} เล่น...</span>`);
  $('app').innerHTML=`<div id="g">${J(G.order.map(hud))}<div class="board">${J(TY.map((ty,i)=>`<div class="t ${ty}" style="grid-area:${POS[i][0]}/${POS[i][1]}"><b>${TI[ty][0]}</b>${TI[ty][1]}<i>${J(G.order.filter(u=>P(u).pos==i&&!isOut(u)).map(u=>`<span class="tk ${u==cu?'on':''}">${P(u).ch}</span>`))}</i></div>`))}
- <div class="center"><b>เทิร์น ${G.t}/${G.turns} · ตาของ ${P(cu).ch} ${esc(P(cu).name)}</b>${['monster','quest','pvp'].includes(G.bg)?'':`<div class="d12">${G.dice}</div>`}${G.viz?vizHTML(G.viz):''}<div>${msg}</div>${G.note?`<div class="note">${safe(G.note)}</div>`:''}<div id="acts">${acts}</div></div></div>
- <div id="hand">${J([0,1,2].map(i=>{const c=CARDS[mp.cards[i]];return c?cardHTML(mp.cards[i],mine&&['bag','steal','plus'].includes(mp.cards[i])?`onclick="useCard(${i})"`:''):'<div class="cd e"></div>'}))}</div></div>${surUI()}`;tick()}
+ <div class="center${G.shopv?' shop':G.mon||G.pv?' mon':G.qq?' qst':''}"><b>เทิร์น ${G.t}/${G.turns} · ตาของ ${P(cu).ch} ${esc(P(cu).name)}</b>${['monster','quest','pvp'].includes(G.bg)?'':`<div class="d12">${G.dice}</div>`}${G.viz&&!G.qq?vizHTML(G.viz):''}${G.shopv?shopUI(G.shopv,mine&&G.shopv.u==me):G.mon?monUI(G.mon,mine&&G.mon.u==me):G.pv?pvUI(G.pv):G.qq?qstUI(G.qq,mine&&G.qq.u==me):`<div>${msg}</div>`}${G.note?`<div class="note">${safe(G.note)}</div>`:''}<div id="acts">${G.mon||G.shopv||G.pv||G.qq?'':acts}</div></div></div>
+ <div id="hand">${J([0,1,2].map(i=>{const c=CARDS[mp.cards[i]];return c?cardHTML(mp.cards[i],(mine&&['bag','plus'].includes(mp.cards[i]))||mp.cards[i]=='steal'?`onclick="useCard(${i})"`:''):'<div class="cd e"></div>'}))}</div></div>${surUI()}`;tick();const g1=document.querySelector('.shg');if(g1)g1.scrollTop=st0}
 function drawEnd(){if(!endPlayed){endPlayed=1;sfx('fanfare');if(G.host==me&&code)setTimeout(()=>{db.purge('rooms/'+code);dbL.purge('rooms/'+code)},180000)}const bc=(a,b)=>P(b).coin-P(a).coin,r=[...G.order.filter(u=>!isOut(u)).sort(bc),...G.order.filter(isOut).sort(bc)];let rk=0,last=-1,lo=false;
  $('app').innerHTML=`<div class="ttl">MATHRNG</div><div class="card"><h1 style="margin:0">🏆 สรุปอันดับ</h1><ol>${J(r.map((u,i)=>{const p=P(u);if(p.coin!==last||(!!isOut(u))!==lo){rk=i+1;last=p.coin;lo=!!isOut(u)}return`<li><b style="width:2em">${['🥇','🥈','🥉'][rk-1]||rk+'.'}</b><span style="font-size:28px">${p.ch}</span><span style="flex:1">อันดับ ${rk} · ${esc(p.name)}${isOut(u)?' 🏳️ ยอมแพ้':''}</span><b>${p.coin}🪙</b><small class="mu">ชนะ ${p.w}/แพ้ ${p.l}</small></li>`}))}</ol><button class="sel" onclick="location.reload()">กลับหน้าแรก</button></div>`}
 function reply(i){const a=G.ask;if(!a)return;ansd=a.k;room.collection('an').doc('a'+a.k).set({val:i=='H'?'HINT':a.ch[i]}).catch(()=>er('ส่งคำตอบไม่ได้'));drawGame()}
 const pickUI=()=>{const k=tgt.k,ts=G.order.filter(u=>u!=me&&!isOut(u)&&(k=='steal'||!P(u).bot));return`<div id="sur"><span class="pill">${CARDS[k].e} ${CARDS[k].n} เลือกเป้าหมาย</span> ${ts.length?J(ts.map(u=>`<button onclick="doPick('${u}')">${P(u).ch} ${esc(P(u).name)}</button>`)):'<span class="pill">ไม่มีเป้าหมาย</span>'} <button onclick="tgt=null;drawGame()">ยกเลิก</button></div>`};
 const surUI=()=>tgt?pickUI():isOut(me)?'<div id="sur"><span class="pill">🏳️ คุณยอมแพ้แล้ว กำลังดูเกมต่อ</span></div>':sur?'<div id="sur"><span class="pill">ยอมแพ้ทั้งเกม?</span> <button class="red" onclick="doSur()">ยืนยัน</button> <button onclick="sur=0;drawGame()">ยกเลิก</button></div>':'<div id="sur"><button class="red" onclick="sur=1;drawGame()">🏳️ ยอมแพ้</button></div>';
 function doSur(){sur=0;const act=G.order[G.i]==me;SR[me]=1;room.collection('sr').doc(me).set({t:Date.now()}).catch(()=>er('ยอมแพ้ไม่ได้'));if(act)nx();else drawGame()}
-function useCard(i){const p=P(me),k=p.cards[i];if(G.order[G.i]!=me)return;if(k=='bag'){p.coin+=30;p.cards.splice(i,1);sync();render()}else if(k=='steal'||k=='plus'){tgt={i,k};drawGame()}}
-function doPick(t){const k=tgt.k,i=tgt.i,p=P(me),v=P(t);tgt=null;if(!v||p.cards[i]!=k)return drawGame();p.cards.splice(i,1);
- if(k=='steal'){let pc=.1,tx='';if(v.cards.includes('guard')){rm(t,'guard');pc=.03;tx=' (🔒 กันขโมยช่วยไว้)'}const a=Math.floor(v.coin*pc);v.coin-=a;p.coin+=a;G.note=`🦹 ${p.name} ขโมย ${a}🪙 จาก ${v.name}${tx}`}
- else{v.plus=(v.plus||0)+1;G.note=`➕ ${p.name} เพิ่มตัวเลือกโจทย์ถัดไปของ ${v.name} อีก 1 ข้อ`}
- sync();render()}
+const doneAct=new Set();
+function doSteal(by,t){const p=G.ps[by],v=G.ps[t];if(!p||!v||by==t||!p.cards.includes('steal')||isOut(by)||isOut(t))return;rm(by,'steal');let pc=.1,tx='';
+ if(v.cards.includes('guard')){rm(t,'guard');pc=.03;tx=' (🔒 กันขโมยช่วยไว้)'}
+ const a=Math.floor(v.coin*pc);v.coin-=a;p.coin+=a;G.note=`🦹 ${p.name} ขโมย ${a}🪙 จาก ${v.name}${tx}`;sync();render()}
+function procAct(id,a){if(doneAct.has(id))return;doneAct.add(id);room.collection('ac').doc(id).delete().catch(()=>{});if(a&&a.k=='steal')doSteal(a.by,a.t)}
+function flushAct(){try{room.collection('ac').get().then(q=>q.docs.forEach(d=>procAct(d.id,d.data()))).catch(()=>{})}catch(e){}}
+function useCard(i){const p=P(me),k=p.cards[i];if(k=='steal'){tgt={i,k};drawGame();return}if(G.order[G.i]!=me)return;if(k=='bag'){p.coin+=30;p.cards.splice(i,1);sync();render()}else if(k=='plus'){tgt={i,k};drawGame()}}
+function doPick(t){const k=tgt.k,i=tgt.i,p=P(me),v=P(t);tgt=null;if(!v||p.cards[i]!=k)return drawGame();
+ if(k=='steal'){if(drv())doSteal(me,t);else{room.collection('ac').doc('s'+Date.now().toString(36)+me).set({by:me,k:'steal',t}).catch(()=>er('ส่งคำสั่งขโมยไม่ได้'));drawGame()}return}
+ p.cards.splice(i,1);v.plus=(v.plus||0)+1;G.note=`➕ ${p.name} เพิ่มตัวเลือกโจทย์ถัดไปของ ${v.name} อีก 1 ข้อ`;sync();render()}
 function tick(){if(!G||G.phase!='play')return;if(G.host==me&&endCond()){run++;G.phase='end';sync();render();return}const T=(G.tl||60)*1000,rem=T-(Date.now()-G.ts),b=$('tb');if(b)b.style.width=Math.max(0,Math.min(100,rem/T*100))+'%';
  if(rem<=0&&drv())nx();else if(rem<=-6000&&G.host==me)nx()}
 
 /* ---------- ตรรกะเกม (รันบนเครื่องของคนที่ถึงตา) ---------- */
 function say(m,b=[]){G.msg=m;H=b;sync();render();const r=run;if(G.phase=='play'&&P(CU()).bot&&b.length)setTimeout(()=>{if(r==run&&H===b)b[0][1]()},1300)}
 function roll(cb){let k=0;const iv=setInterval(()=>{const d=document.querySelector('.d12');if(d)d.textContent=ri(1,12);if(k%2==0)sfx('tick');if(++k>10){clearInterval(iv);sfx('land');cb(ri(1,12))}},60)}
-function startTurn(){run++;ansd=null;const p=P(CU());say(`${p.ch} <b>${p.name}</b> ${p.bot?'(บอท) กำลังเล่น...':'ตาของคุณ! มีเวลา '+(G.tl||60)/60+' นาที'}`,[['🎲 ทอยเต๋าเดิน',go]])}
-function nx(){run++;waitCb=null;H=[];G.ask=null;let k=0;do{G.i++;if(G.i>=G.order.length){G.i=0;G.t++}}while(isOut(CU())&&++k<9);G.tid++;G.ts=Date.now();G.dice='?';G.msg='';G.bg='';G.viz=null;G.note='';if(G.t>G.turns||endCond())G.phase='end';sync();render();if(drv())startTurn()}
+function startTurn(){run++;ansd=null;flushAct();const p=P(CU());say(`${p.ch} <b>${p.name}</b> ${p.bot?'(บอท) กำลังเล่น...':'ตาของคุณ! มีเวลา '+(G.tl||60)/60+' นาที'}`,[['🎲 ทอยเต๋าเดิน',go]])}
+function nx(){run++;waitCb=null;H=[];G.ask=null;let k=0;do{G.i++;if(G.i>=G.order.length){G.i=0;G.t++}}while(isOut(CU())&&++k<9);G.tid++;G.ts=Date.now();G.dice='?';G.msg='';G.bg='';G.viz=null;G.note='';G.shopv=null;G.mon=null;G.pv=null;G.qq=null;if(G.t>G.turns||endCond())G.phase='end';sync();render();if(drv())startTurn()}
 function go(){const r=run,u=CU();say('กำลังทอย...');roll(v=>{if(r!=run)return;G.dice=v;say(`ทอยได้ <b>${v}</b> กำลังเดิน...`);let k=0;const s=setInterval(()=>{if(r!=run)return clearInterval(s);const p=P(u);p.pos=(p.pos+1)%24;if(p.pos==0)p.coin+=10;sync();render();if(++k>=v){clearInterval(s);res(u)}},350)})}
-function res(u){const r=run,p=P(u),ou=G.order.find(x=>x!=u&&P(x).pos==p.pos&&!isOut(x));G.bg=ou?'pvp':TY[p.pos];G.viz=null;if(ou)return pvp(u,ou);
+function res(u){const r=run,p=P(u),ou=G.order.find(x=>x!=u&&P(x).pos==p.pos&&!isOut(x));G.bg=ou?'pvp':TY[p.pos];G.viz=null;G.mon=null;G.pv=null;G.qq=null;if(ou)return pvp(u,ou);
  const ty=TY[p.pos],N=[['ต่อไป',nx]];
  const drop=x=>{let t='';if(Math.random()<.6){const ks=Object.keys(CARDS),k=ks[ri(0,ks.length-1)];addCard(x,k);t=`<br>ดรอปการ์ด ${CARDS[k].e} ${CARDS[k].n}`}return t};
  if(ty=='start')say('🏁 พักที่จุดเริ่มต้น (ผ่านจุดเริ่มได้โบนัส +10)',N);
  else if(ty=='coin'){p.coin+=20;say('🪙 เจอเหรียญ +20',N)}
  else if(ty=='quest'){const q=adj(QD(),u),wr=q.ch.find(c=>c!=q.a),tt=QS[ri(0,3)];G.viz=q.viz;
-  if(p.bot)say(`📜 เควสต์ของ ${p.name}<br>${q.q}<br>กำลังตอบโจทย์...`,[['ตอบ',()=>{say(`${p.name} กำลังคิด...`);roll(v=>{if(r!=run)return;const ok=v>=5;P(u).coin+=ok?40:10;say(ok?`${p.name} ตอบ ${q.a} ✅ ถูกต้อง +40`:`${p.name} ตอบ ${wr} ❌ ผิด (เฉลย ${q.a}) ได้ +10`,N)})}]]);
-  else{const ask=hid=>say(`📜 เควสต์: ${tt}<br>ดูข้อมูลด้านบน แล้วตอบ<br>${q.q}`,qb(q,u,hid,c=>{const ok=c==q.a;P(u).coin+=ok?40:10;say(ok?'✅ ถูกต้อง +40':`❌ ผิด เฉลย ${q.a} · ได้ +10`,N)},h=>ask([...hid,...h]),()=>{P(u).coin+=40;say('💡 ใช้การ์ดข้ามโจทย์ +40',N)}));ask([])}}
- else if(ty=='monster'){const m=MON[ri(0,2)],q=adj(Q(m.d),u),wr=q.ch.find(c=>c!=q.a),hd=`${m.e} พบ <b>${m.n}</b> (${LVN[m.d]}) รางวัล ${m.rw}🪙`;
-  const win=(x,pre)=>{x.coin+=m.rw;say(`${pre} ชนะ ${m.n} +${m.rw}${drop(x)}`,N)};
-  if(p.bot)say(`${hd}<br>${p.name} กำลังตอบโจทย์<br>${q.q}`,[['ตอบ',()=>{say(`${p.name} กำลังคิด...`);roll(v=>{if(r!=run)return;const x=P(u);let b=0;if(x.cards.includes('sword')){b=3;rm(u,'sword')}
-   if(v+b>=m.lv)win(x,`${p.name} ตอบ ${q.a} ✅ ถูกต้อง`);else{x.coin=Math.max(0,x.coin-10);say(`${p.name} ตอบ ${wr} ❌ ผิด (เฉลย ${q.a}) เสีย 10🪙`,N)}})}]]);
-  else{const ask=(ex,hid,note)=>say(`${hd}<br>${note}${q.q}`,qb(q,u,[...ex,...hid],c=>{const x=P(u);if(c==q.a)win(x,'✅ ตอบถูก');else if(!ex.length&&x.cards.includes('sword')){rm(u,'sword');ask([c],hid,'❌ ตอบผิด! ใช้ดาบ ⚔️ ลองใหม่<br>')}else{x.coin=Math.max(0,x.coin-10);say(`❌ ผิด เฉลย ${q.a} เสีย 10🪙`,N)}},h=>ask(ex,[...hid,...h],''),ex.length?null:()=>win(P(u),'💡 ข้ามโจทย์')));ask([],[],'')}}
+  const qs=(st,ch)=>{G.qq={t:tt,q:q.q,ch,st,u}};
+  const done=(x,ok,txt)=>{x.coin+=ok?40:10;qs('res',[]);say(txt,N)};
+  if(p.bot){qs('ask',q.ch);say(`${p.name} กำลังตอบโจทย์...`,[['ตอบ',()=>{say(`${p.name} กำลังคิด...`);roll(v=>{if(r!=run)return;const ok=v>=5;done(P(u),ok,ok?`${p.name} ตอบ ${q.a} ✅ ถูกต้อง +40🪙`:`${p.name} ตอบ ${wr} ❌ ผิด (เฉลย ${q.a}) ได้ +10🪙`)})}]])}
+  else{const ask=hid=>{qs('ask',q.ch.filter(c=>!hid.includes(c)));say('',qb(q,u,hid,c=>{const ok=c==q.a;done(P(u),ok,ok?'✅ ถูกต้อง +40🪙':`❌ ผิด เฉลย ${q.a} · ได้ +10🪙`)},h=>ask([...hid,...h]),()=>done(P(u),true,'💡 ใช้การ์ดข้ามโจทย์ +40🪙')))};ask([])}}
+ else if(ty=='monster'){const m=MON[ri(0,2)],q=adj(Q(m.d),u),wr=q.ch.find(c=>c!=q.a);
+  const mon=(st,ch)=>{G.mon={k:m.k,e:m.e,n:m.n,t:m.t,rw:m.rw,q:q.q,ch,st,u}};
+  const win=(x,pre)=>{x.coin+=m.rw;mon('res',[]);say(`${pre} ชนะ ${m.n} +${m.rw}🪙${drop(x)}`,N)};
+  const lose=(x,pre)=>{x.coin=Math.max(0,x.coin-10);mon('res',[]);say(pre+' เสีย 10🪙',N)};
+  if(p.bot){mon('ask',q.ch);say(`${p.name} กำลังตอบโจทย์...`,[['ตอบ',()=>{say(`${p.name} กำลังคิด...`);roll(v=>{if(r!=run)return;const x=P(u);let b=0;if(x.cards.includes('sword')){b=3;rm(u,'sword')}
+   if(v+b>=m.lv)win(x,`${p.name} ตอบ ${q.a} ✅ ถูกต้อง`);else lose(x,`${p.name} ตอบ ${wr} ❌ ผิด (เฉลย ${q.a})`)})}]])}
+  else{const ask=(ex,hid,note)=>{mon('ask',q.ch.filter(c=>!ex.includes(c)&&!hid.includes(c)));say(note,qb(q,u,[...ex,...hid],c=>{const x=P(u);if(c==q.a)win(x,'✅ ตอบถูก');else if(!ex.length&&x.cards.includes('sword')){rm(u,'sword');ask([c],hid,'❌ ตอบผิด! ใช้ดาบ ⚔️ ลองใหม่')}else lose(x,`❌ ผิด เฉลย ${q.a}`)},h=>ask(ex,[...hid,...h],''),ex.length?null:()=>win(P(u),'💡 ข้ามโจทย์')))};ask([],[],'')}}
  else if(p.bot){const ks=sh(Object.keys(CARDS)).filter(k=>CARDS[k].p<=p.coin-20);if(ks.length&&Math.random()<.6){const k=ks[0];p.coin-=CARDS[k].p;addCard(p,k);say(`🏪 บอทซื้อ ${CARDS[k].e} ${CARDS[k].n}`,N)}else say('🏪 บอทดูของแล้วออกจากร้าน',N)}
  else shop(u,sh(Object.keys(CARDS)).slice(0,3),'',[])}
-function shop(u,ks,note,bg){say(`🏪 ร้านค้า · เหรียญ ${P(u).coin}<br>ซื้อ 2 ใบขึ้นไป แล้วตอบราคาเฉลี่ยถูก รับเหรียญคืน 20%<br>${note}`,[...ks.map(k=>[`${CARDS[k].e} ${CARDS[k].n} (${CARDS[k].d}) ${CARDS[k].p}🪙`,()=>{const q=P(u);if(q.coin<CARDS[k].p)return shop(u,ks,'เหรียญไม่พอ',bg);q.coin-=CARDS[k].p;addCard(q,k);shop(u,ks.filter(x=>x!==k),`ซื้อ ${CARDS[k].n} แล้ว`,[...bg,k])}]),['ออกจากร้าน',()=>bg.length>=2?disc(u,bg):nx()]])}
+function shop(u,ks,note,bg){G.shopv={u,ks,bg,note};G.msg='';H=[];sync();render()}
+function shopBuy(k){const v=G.shopv;if(!v||v.u!=me||v.bg.includes(k)||!v.ks.includes(k))return;const q=P(me),c=CARDS[k];
+ if(q.coin<c.p){v.note='เหรียญไม่พอ';sync();render();return}
+ q.coin-=c.p;addCard(q,k);v.bg=[...v.bg,k];v.note='ซื้อ '+c.n+' แล้ว';sync();render()}
+function shopExit(){const v=G.shopv;if(!v||v.u!=me)return;G.shopv=null;if(v.bg.length>=2)disc(me,v.bg);else nx()}
+const CN=['①','②','③','④','⑤','⑥'];
+const monUI=(g,act)=>{const ck=(P(g.u).ch.match(/\d/)||['1'])[0],n=g.st=='ask'?g.ch.length:0;
+ const mimg=IMG[g.k]?`<img src="${IMG[g.k]}" alt="">`:`<span>${g.e}</span>`;
+ const ch=n?`<div class="mc">${J(g.ch.map((c,i)=>act?`<button class="mo" onclick="H[${i}][1]()"><b>${CN[i]}</b> ${esc(c)}</button>`:`<div class="mo"><b>${CN[i]}</b> ${esc(c)}</div>`))}</div>`:'';
+ const ex=act?J(H.slice(n).map((b,i)=>`<button class="mx" onclick="H[${n+i}][1]()">${b[0]}</button>`)):'';
+ const st=g.st=='res'?`<div class="mres">${safe(G.msg)}</div>`:G.msg?`<div class="mnote">${safe(G.msg)}</div>`:'';
+ return`<div class="mw"><div class="ms"><div class="mm">${mimg}</div><div class="mp"><img src="${IMG[ck]}" alt=""></div></div><div class="mb">${esc(g.n)} · ${esc(g.t)}</div><div class="mq"><div class="ql">โจทย์</div><div class="qt">${esc(g.q)}</div>${st}${ch}<div class="mxr">${ex}</div><div class="mr">รางวัล Quest: 🪙 +${g.rw} และลุ้นการ์ด · ตอบผิดเสีย 🪙 10</div></div></div>`};
+const pvUI=g=>{const a=g.a,b=g.b,ck=u=>(P(u).ch.match(/\d/)||['1'])[0],ak=G.ask,rem=!!ak&&ak.who==me&&ansd!=ak.k,dans=g.st=='ask'&&g.w==me&&drv(),n=g.st=='ask'?g.ch.length:0;
+ const clk=dans?i=>`onclick="H[${i}][1]()"`:rem?i=>`onclick="reply(${i})"`:null;
+ const ch=n?`<div class="mc">${J(g.ch.map((c,i)=>clk?`<button class="mo" ${clk(i)}><b>${CN[i]}</b> ${esc(c)}</button>`:`<div class="mo"><b>${CN[i]}</b> ${esc(c)}</div>`))}</div>`:'';
+ const pill=(i)=>`<button class="mx" onclick="H[${i}][1]()">${H[i][0]}</button>`;
+ const ex=dans?J(H.slice(n).map((b2,i)=>pill(n+i))):rem&&P(me).cards.includes('hint')?'<button class="mx" onclick="reply(\'H\')">💡 ข้ามโจทย์</button>':(g.st=='intro'||g.st=='res')&&drv()&&CU()==me?J(H.map((b2,i)=>pill(i))):'';
+ const st=g.st=='ask'?(G.msg?`<div class="mnote">${safe(G.msg)}</div>`:''):`<div class="mres">${safe(G.msg)}</div>`;
+ return`<div class="mw"><div class="ms"><div class="mm pc${g.w==b?' act':''}"><img src="${IMG[ck(b)]}" alt=""><span class="pn">${esc(P(b).name)}</span></div><div class="mp pc${g.w==a?' act':''}"><img src="${IMG[ck(a)]}" alt=""><span class="pn">${esc(P(a).name)}</span></div></div><div class="mb">${esc(P(a).name)} ⚔️ ${esc(P(b).name)}</div><div class="mq"><div class="ql">โจทย์${g.i&&g.w?` · ข้อ ${g.i}/${g.n} · ตาของ ${esc(P(g.w).name)}`:''} · คะแนน ${g.sc[0]}:${g.sc[1]}</div>${g.q?`<div class="qt">${esc(g.q)}</div>`:''}${st}${ch}<div class="mxr">${ex}</div><div class="mr">ผู้แพ้เสีย 🪙 20% ของเหรียญ (โล่ลดเหลือ 10%)</div></div></div>`};
+const qstUI=(g,act)=>{const n=g.st=='ask'?g.ch.length:0,cu=G.order[G.i];
+ const ch=n?`<div class="mc sca">${J(g.ch.map((c,i)=>act?`<button class="mo" onclick="H[${i}][1]()"><b>${CN[i]}</b> ${esc(c)}</button>`:`<div class="mo"><b>${CN[i]}</b> ${esc(c)}</div>`))}</div>`:'';
+ const ex=act?J(H.slice(n).map((b,i)=>`<button class="mx" onclick="H[${n+i}][1]()">${b[0]}</button>`)):'';
+ const st=g.st=='res'?`<div class="mres">${safe(G.msg)}</div>`:G.msg?`<div class="mnote">${safe(G.msg)}</div>`:'';
+ return`<div class="sc"><div class="scb"><div class="sct">เทิร์น ${G.t}/${G.turns} · ตาของ ${P(cu).ch} ${esc(P(cu).name)}</div><div class="scl">โจทย์${G.viz?' · '+esc(G.viz.ti)+' (คน)':''}</div>${G.viz?`<div class="scv">${vizHTML(G.viz,1)}</div>`:''}<div class="scn"><span class="sci">📜</span><span>${esc(g.t)}</span><small>🪙 ถูก +40 · ผิด +10</small></div><div class="scq">${esc(g.q)}</div>${st}<div class="mxr">${ex}</div>${ch}</div></div>`};
+const shopUI=(v,act)=>{const p=P(v.u),items=v.ks.map(k=>{const c=CARDS[k],sold=v.bg.includes(k),can=act&&!sold&&p.coin>=c.p;
+  return`<div class="si${sold?' sold':''}"><div class="sn">${c.n}</div><div class="sa"><img src="${IMG[k]}" alt=""></div><div class="sp">${sold?'ขายแล้ว':'🪙 '+c.p}</div>${sold?'':`<button class="buy" ${can?`onclick="shopBuy('${k}')"`:'disabled'}>ซื้อ</button>`}<div class="sd">${c.d}</div></div>`}),
+  empty=[...Array(Math.max(0,12-items.length))].map(()=>'<div class="si e"></div>');
+ return`<div class="shp"><div class="shh"><span class="bag">🎒 ${p.cards.length}/3</span><span class="sht">SHOP</span><span class="shm">🪙 ${p.coin}</span></div><div class="shg">${J(items)}${J(empty)}</div><div class="shf"><span class="shn">${v.note?safe(v.note):act?'ซื้อ 2 ใบขึ้นไป แล้วตอบราคาเฉลี่ยถูก รับเหรียญคืน 20%':esc(p.name)+' กำลังเลือกซื้อของ...'}</span>${act?'<button class="shx" onclick="shopExit()">🚪 ออกจากร้าน</button>':''}</div></div>`};
 function disc(u,bg){const r=run,ps=bg.map(k=>CARDS[k].p),sum=sm(ps),a=sum/ps.length,off=Math.floor(sum*.2),q=adj(mk(`คุณซื้อการ์ดราคา ${ps.join(', ')} เหรียญ ราคาเฉลี่ยต่อใบคือเท่าใด`,a),u);
  say(`🏪 ตอบถูกรับเหรียญคืน ${off}🪙 (20%)<br>${q.q}`,q.ch.map(c=>[c,()=>{if(r!=run)return;if(c==q.a){P(u).coin+=off;say(`✅ ถูกต้อง! ราคาเฉลี่ย ${a} ได้คืน ${off}🪙`,[['ต่อไป',nx]])}else say(`❌ ผิด ราคาเฉลี่ยคือ ${a} ไม่ได้ส่วนลด`,[['ต่อไป',nx]])}]))}
 
@@ -213,13 +319,14 @@ function qb(q,u,hid,pk,again,skip){const x=P(u),vs=q.ch.filter(c=>!hid.includes(
  if(skip&&x.cards.includes('hint'))b.push(['💡 ข้ามโจทย์',()=>{rm(u,'hint');skip()}]);
  if(x.cards.includes('half')&&vs.length>2)b.push(['🔍 ใบ้ 50%',()=>{rm(u,'half');const w=sh(vs.filter(c=>c!=q.a));again(w.slice(0,vs.length-Math.max(2,Math.ceil(vs.length/2))))}]);
  return b}
-const vizHTML=z=>{const mx=Math.max(...z.v);return`<div style="margin:4px 0"><b>${esc(z.ti)} (คน)</b>`+(z.t=='tbl'?`<table class="vz">${J(z.lb.map((l,i)=>`<tr><td>${esc(l)}</td><td>${z.v[i]}</td></tr>`))}</table>`:`<div class="vb">${J(z.lb.map((l,i)=>`<div><span>${esc(l)}</span><i style="width:${Math.round(z.v[i]/mx*100)}%">${z.v[i]}</i></div>`))}</div>`)+'</div>'};
-function pvp(u,o){const r=run,bu=P(u).bot,bo=P(o).bot;V={ps:[u,o],qs:[0,0,0,0,0,0].map(()=>Q(1)),sc:[0,0],s:0,hi:bu&&bo?null:bu?1:bo?0:null,n:bu&&bo?0:bu||bo?3:6};say(`⚔️ ${P(u).ch} ${P(u).name} เจอ ${P(o).ch} ${P(o).name} ที่ช่องเดียวกัน!<br>คนละ 3 ข้อ ใครได้คะแนนมากกว่าชนะ แพ้เสีย 20%`,[['เริ่มต่อสู้',()=>qz(r)]])}
-function qz(r){if(r!=run)return;const v=V,s=v.s;if(s>=v.n)return pend();const w=v.hi!=null?v.ps[v.hi]:v.ps[s&1],k=G.tid+'_'+s;
- if(!v.qq)v.qq={};if(!v.qq[s])v.qq[s]=adj(v.qs[s],w);const q=v.qq[s],hd=`⚔️ ${P(v.ps[0]).name} ${v.sc[0]} : ${v.sc[1]} ${P(v.ps[1]).name}<br>${P(w).ch} ${P(w).name} ข้อ ${(v.hi!=null?s:s>>1)+1}/3`;
- if(w==me){G.ask=null;const ask=hid=>say(hd+'<br>'+q.q,qb(q,w,hid,c=>ans(r,c==q.a,q.a),h=>ask([...hid,...h]),()=>ans(r,true,q.a)));ask([])}
- else{G.ask={who:w,q:q.q,ch:q.ch,k};waitK=k;waitCb=val=>{if(r!=run)return;const h=val=='HINT';if(h&&P(w).cards.includes('hint'))rm(w,'hint');ans(r,h||val==q.a,q.a)};say(hd+'<br>รอตอบ...',[])}}
-function ans(r,ok,a){if(r!=run)return;V.sc[V.hi!=null?V.hi:V.s&1]+=ok?1:0;V.s++;G.ask=null;say(ok?'✅ ถูกต้อง':`❌ ผิด คำตอบคือ ${a}`,[]);setTimeout(()=>qz(r),1000)}
+const vizHTML=(z,nt)=>{const mx=Math.max(...z.v);return`<div style="margin:4px 0">${nt?'':`<b>${esc(z.ti)} (คน)</b>`}`+(z.t=='tbl'?`<table class="vz">${J(z.lb.map((l,i)=>`<tr><td>${esc(l)}</td><td>${z.v[i]}</td></tr>`))}</table>`:`<div class="vb">${J(z.lb.map((l,i)=>`<div><span>${esc(l)}</span><i style="width:${Math.round(z.v[i]/mx*100)}%">${z.v[i]}</i></div>`))}</div>`)+'</div>'};
+function pvp(u,o){const r=run,bu=P(u).bot,bo=P(o).bot;V={ps:[u,o],qs:[0,0,0,0,0,0].map(()=>Q(1)),sc:[0,0],s:0,hi:bu&&bo?null:bu?1:bo?0:null,n:bu&&bo?0:bu||bo?3:6};G.pv={a:u,b:o,sc:[0,0],st:'intro',w:null,q:'',ch:[],i:0,n:3};say(`⚔️ ${P(u).ch} ${P(u).name} เจอ ${P(o).ch} ${P(o).name} ที่ช่องเดียวกัน!<br>คนละ 3 ข้อ ใครได้คะแนนมากกว่าชนะ แพ้เสีย 20%`,[['เริ่มต่อสู้',()=>qz(r)]])}
+function pvS(st,w,q,ch,i){const v=V;G.pv={a:v.ps[0],b:v.ps[1],sc:[...v.sc],st,w,q,ch,i,n:3}}
+function qz(r){if(r!=run)return;const v=V,s=v.s;if(s>=v.n)return pend();const w=v.hi!=null?v.ps[v.hi]:v.ps[s&1],k=G.tid+'_'+s,no=(v.hi!=null?s:s>>1)+1;
+ if(!v.qq)v.qq={};if(!v.qq[s])v.qq[s]=adj(v.qs[s],w);const q=v.qq[s];
+ if(w==me){G.ask=null;const ask=hid=>{pvS('ask',w,q.q,q.ch.filter(c=>!hid.includes(c)),no);say('',qb(q,w,hid,c=>ans(r,c==q.a,q.a),h=>ask([...hid,...h]),()=>ans(r,true,q.a)))};ask([])}
+ else{G.ask={who:w,q:q.q,ch:q.ch,k};waitK=k;waitCb=val=>{if(r!=run)return;const h=val=='HINT';if(h&&P(w).cards.includes('hint'))rm(w,'hint');ans(r,h||val==q.a,q.a)};pvS('ask',w,q.q,q.ch,no);say('',[])}}
+function ans(r,ok,a){if(r!=run)return;V.sc[V.hi!=null?V.hi:V.s&1]+=ok?1:0;V.s++;G.ask=null;if(G.pv){G.pv.sc=[...V.sc];G.pv.st='fb'}say(ok?'✅ ถูกต้อง':`❌ ผิด คำตอบคือ ${a}`,[]);setTimeout(()=>qz(r),1000)}
 function pend(){const v=V,nb=v.ps.filter(x=>P(x).bot).length;let w,t='';
  if(nb==2){w=ri(0,1);t='บอทสู้กัน ตัดสินด้วยดวง<br>'}
  else if(nb==1){const bi=P(v.ps[0]).bot?0:1,hs=v.sc[1-bi],bw=Math.random()<RATE[P(v.ps[bi]).bot];w=bw?bi:1-bi;v.sc[bi]=bw?Math.min(3,hs+1):Math.max(0,hs-1);if(v.sc[bi]==hs)t='เสมอ! ตัดสินด้วยดวง<br>'}
@@ -227,7 +334,7 @@ function pend(){const v=V,nb=v.ps.filter(x=>P(x).bot).length;let w,t='';
  const sl=nb==2?'':`คะแนน ${v.sc[0]}:${v.sc[1]}<br>`;
  const wu=v.ps[w],lu=v.ps[1-w],L=P(lu);let pc=.2;if(L.cards.includes('shield')){rm(lu,'shield');pc=.1;t+='🛡️ โล่ช่วยลดความเสียหาย<br>'}
  const loss=Math.floor(L.coin*pc);L.coin-=loss;P(wu).w++;L.l++;
- say(`${t}${sl}🏆 <b>${P(wu).ch} ${P(wu).name}</b> ชนะ<br>${L.ch} ${L.name} เสีย ${loss}🪙 (${Math.round(pc*100)}%)`,[['ต่อไป',nx]])}
+ if(G.pv){G.pv.sc=[...v.sc];G.pv.st='res';G.pv.w=null;G.pv.q='';G.pv.ch=[];G.pv.i=0}say(`${t}${sl}🏆 <b>${P(wu).ch} ${P(wu).name}</b> ชนะ<br>${L.ch} ${L.name} เสีย ${loss}🪙 (${Math.round(pc*100)}%)`,[['ต่อไป',nx]])}
 
 /* ---------- ภาพแทนอีโมจิ: เหรียญ / ตัวละคร / ไอคอนการ์ด ---------- */
 function skin(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let n;while(n=w.nextNode())if(/🪙|⟦\w+⟧/u.test(n.nodeValue))L.push(n);
@@ -266,7 +373,7 @@ setInterval(()=>mus(want()),400);
 function evSfx(){if(G.tid!==lastTid){lastTid=G.tid;if(G.phase=='play'&&G.order[G.i]==me)sfx('turn')}
  let mv=0;G.order.forEach(u=>{const p=P(u).pos;if(lastPos[u]!==undefined&&lastPos[u]!==p)mv=1;lastPos[u]=p});if(mv)sfx('step');
  if(G.msg&&G.msg!==lastMsg){lastMsg=G.msg;const m=G.msg;if(m.includes('❌'))sfx('bad');else if(m.includes('✅')||m.includes('🏆'))sfx('good');else if(m.includes('🪙')&&m.includes('+'))sfx('coin')}}
-document.addEventListener('click',e=>{ac();const t=e.target.closest&&e.target.closest('button,.cd[onclick]');if(!t||t.disabled||t.closest('#aud'))return;sfx(t.classList.contains('red')?'warn':t.classList.contains('cd')?'card':t.classList.contains('sel')?'ok':'click')},true);
+document.addEventListener('click',e=>{ac();const t=e.target.closest&&e.target.closest('button,.cd[onclick]');if(!t||t.disabled||t.closest('#aud'))return;sfx(t.classList.contains('buy')?'coin':t.classList.contains('red')?'warn':t.classList.contains('cd')?'card':t.classList.contains('sel')?'ok':'click')},true);
 document.body.insertAdjacentHTML('beforeend','<div id="aud"><button id="abt" title="เสียง">🎧</button><div id="apn" hidden><div class="ar"><button id="mbtn">🎵</button><input type="range" id="mvol" min="0" max="100"><b id="mval"></b></div><div class="ar"><button id="sbtn">🔊</button><input type="range" id="svol" min="0" max="100"><b id="sval"></b></div></div></div>');
 const audUI=()=>{$('mbtn').textContent=MM?'🔇':'🎵';$('sbtn').textContent=SM?'🔇':'🔊';$('mvol').value=MV;$('svol').value=SV;$('mval').textContent=MV;$('sval').textContent=SV;vols();try{const L=localStorage;L.sv=SV;L.mv=MV;L.sm=SM?1:0;L.mm=MM?1:0}catch(e){}};
 $('abt').onclick=()=>{const p=$('apn');p.hidden=!p.hidden};
